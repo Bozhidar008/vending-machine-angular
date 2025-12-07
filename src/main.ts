@@ -1,7 +1,8 @@
-import { platformBrowser } from '@angular/platform-browser';
-import { AppModule } from './app/app-module';
+import 'zone.js';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { provideZoneChangeDetection } from '@angular/core';
+import { AppComponent } from './app/app.component';
 
-platformBrowser().bootstrapModule(AppModule, {
-  
-})
-  .catch(err => console.error(err));
+bootstrapApplication(AppComponent, {
+  providers: [provideZoneChangeDetection({ eventCoalescing: true })],
+}).catch((err) => console.error(err));

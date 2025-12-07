@@ -1,0 +1,60 @@
+<div *ngIf="loading" class="flex items-center justify-center min-h-screen bg-gray-900 text-white">
+  Loading...
+</div>
+
+<div *ngIf="!loading" class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 p-4">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold text-white text-center mb-8 mt-4">Vending Machine</h1>
+    
+    <div class="grid md:grid-cols-3 gap-6">
+      <!-- Products Display -->
+      <div class="md:col-span-2 bg-white rounded-lg shadow-2xl p-6">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold text-gray-800">Products</h2>
+          <button
+            (click)="openAddForm()"
+            class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 flex items-center gap-2"
+          >
+            <span>➕</span> Add Product
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <app-product-card
+            *ngFor="let product of products"
+            [product]="product"
+            [isSelected]="selectedProduct?.id === product.id"
+            (buy)="buyProduct($event)"
+            (edit)="openEditForm($event)"
+            (delete)="deleteProduct($event)"
+          ></app-product-card>
+        </div>
+      </div>
+
+      <!-- Control Panel -->
+      <app-control-panel
+        [insertedAmount]="insertedAmount"
+        [message]="message"
+        (insertCoin)="insertCoin($event)"
+        (reset)="reset()"
+      ></app-control-panel>
+    </div>
+  </div>
+
+  <!-- Add Product Modal -->
+  <app-product-form
+    *ngIf="showAddForm"
+    [title]="'Add New Product'"
+    (save)="onProductAdded($event)"
+    (close)="closeAddForm()"
+  ></app-product-form>
+
+  <!-- Edit Product Modal -->
+  <app-product-form
+    *ngIf="editingProduct"
+    [product]="editingProduct"
+    [title]="'Edit Product'"
+    (save)="onProductUpdated($event)"
+    (close)="closeEditForm()"
+  ></app-product-form>
+</div>
